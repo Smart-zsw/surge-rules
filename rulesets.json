@@ -1,0 +1,31 @@
+{
+  "non_ip": {
+    "ai": {"desc": "境外 AI 服务与 Apple Intelligence", "source": "ai", "watch": ["v2fly:category-ai-!cn @-ads", "v2fly:apple-intelligence"]},
+    "youtube": {"desc": "YouTube", "source": "youtube", "watch": ["v2fly:youtube @-cn @-ads"]},
+    "netflix": {"desc": "Netflix", "source": "netflix", "watch": ["v2fly:netflix"]},
+    "disney": {"desc": "Disney+", "source": "disney", "watch": ["v2fly:disney @-cn @-ads"]},
+    "hbo": {"desc": "HBO Max", "source": "hbo", "watch": ["v2fly:hbo"]},
+    "primevideo": {"desc": "Prime Video", "source": "primevideo", "watch": ["v2fly:primevideo @-cn"]},
+    "tiktok": {"desc": "TikTok（国际版）", "source": "tiktok", "watch": ["v2fly:tiktok @-ads"]},
+    "spotify": {"desc": "Spotify", "source": "spotify", "watch": ["v2fly:spotify @-ads"]},
+    "bahamut": {"desc": "巴哈姆特动画疯", "source": "bahamut", "watch": ["v2fly:bahamut"]},
+    "bilibili": {"desc": "哔哩哔哩", "source": "bilibili", "watch": ["v2fly:bilibili"]},
+    "steam_cn": {"desc": "Steam 直连部分：国区站点、国内 CDN、下载 CDN 与连接服务器", "source": "steam_cn", "watch": ["v2fly:steam @cn"]},
+    "steam": {"desc": "Steam 商店、社区与其余服务", "source": "steam", "watch": ["v2fly:steam @-cn"]},
+    "apple_cn": {"desc": "Apple 国内可直连的部分（iCloud 国区、App Store 国内 CDN 等）", "source": "apple_cn", "watch": ["v2fly:apple @cn"]},
+    "apple": {"desc": "Apple 其余服务", "source": "apple", "watch": ["v2fly:apple @-cn @-ads"]},
+    "microsoft_cn": {"desc": "Microsoft 国内可直连的部分", "source": "microsoft_cn", "watch": ["v2fly:microsoft @cn"]},
+    "onedrive": {"desc": "OneDrive 个人版的文件上传与下载", "source": "onedrive"},
+    "microsoft": {"desc": "Microsoft 其余服务", "source": "microsoft", "watch": ["v2fly:microsoft @-cn @-ads"]}
+  },
+  "domainset": {
+    "global": {"desc": "其余境外服务（Google 全部按境外处理）", "from": ["v2fly:geolocation-!cn @-cn", "v2fly:google"]},
+    "domestic_override": {"desc": "境外服务在国内的节点：位于 global 父域之下的国内域名", "derived": true},
+    "domestic": {"desc": "国内服务", "from": ["v2fly:geolocation-cn", "v2fly:geolocation-!cn @cn", "china-list"], "exclude": ["gfw"]}
+  },
+  "ip": {
+    "telegram": {"desc": "Telegram 服务器 IP", "from": ["telegram-cidr"]},
+    "netflix": {"desc": "Netflix 服务器 IP", "from": ["geoip:netflix"]},
+    "china": {"desc": "中国大陆 IP（IPv4 与 IPv6）", "from": ["geoip:cn"]}
+  }
+}

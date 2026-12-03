@@ -1,0 +1,22 @@
+# Disney+
+DOMAIN-SUFFIX,disney-plus.net
+DOMAIN-SUFFIX,disneyplus.com
+DOMAIN-SUFFIX,dssott.com
+
+# BAMTech 播放平台
+DOMAIN-SUFFIX,bamgrid.com
+
+# MyDisney 账号
+DOMAIN-SUFFIX,disneyaccount.com
+DOMAIN-SUFFIX,registerdisney.go.com
+DOMAIN,login.disney.com
+
+# ESPN
+DOMAIN-SUFFIX,espn.com
+DOMAIN-SUFFIX,espn.net
+DOMAIN-SUFFIX,espncdn.com
+
+# Hulu
+DOMAIN-SUFFIX,hulu.com
+DOMAIN-SUFFIX,huluim.com
+DOMAIN-SUFFIX,hulustream.com
