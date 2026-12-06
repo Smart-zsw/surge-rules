@@ -1,0 +1,268 @@
+# 名称：non_ip/ai
+# 说明：境外 AI 服务与 Apple Intelligence
+# 类型：RULE-SET
+# 条数：204
+# 更新：2026-12-06T00:58:46Z
+# 来源：本仓库手写 source/ai.list
+# 参考：v2fly/domain-list-community category-ai-!cn @-ads（MIT，https://github.com/v2fly/domain-list-community）
+# 参考：v2fly/domain-list-community apple-intelligence（MIT，https://github.com/v2fly/domain-list-community）
+
+# OpenAI（ChatGPT、Sora）
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,chatgpt.livekit.cloud
+DOMAIN-SUFFIX,chatgpt.site
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaistatsig.com
+DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,openai.com
+DOMAIN-SUFFIX,openai.org
+DOMAIN-SUFFIX,sora.com
+DOMAIN,openaiassets.blob.core.windows.net
+DOMAIN-WILDCARD,chatgpt-async-webps-prod-*-*.webpubsub.azure.com
+
+# Anthropic（Claude）
+DOMAIN-SUFFIX,ant.dev
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,antspace.dev
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claude.dev
+DOMAIN-SUFFIX,claude.site
+DOMAIN-SUFFIX,claudemcpclient.com
+DOMAIN-SUFFIX,claudemcpcontent.com
+DOMAIN-SUFFIX,claudepages.dev
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN,o1158394.ingest.us.sentry.io
+
+# Google Gemini、AI Studio、NotebookLM、Antigravity、Jules
+DOMAIN-SUFFIX,aicode.googleapis.com
+DOMAIN-SUFFIX,aida.googleapis.com
+DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
+DOMAIN-SUFFIX,aistudio.google.com
+DOMAIN-SUFFIX,antigravity-unleash.goog
+DOMAIN-SUFFIX,antigravity.google
+DOMAIN-SUFFIX,flow.google.com
+DOMAIN-SUFFIX,geller-pa.googleapis.com
+DOMAIN-SUFFIX,gemini.google
+DOMAIN-SUFFIX,gemini.google.com
+DOMAIN-SUFFIX,gemini.gstatic.com
+DOMAIN-SUFFIX,gemma.ai
+DOMAIN-SUFFIX,generativelanguage.googleapis.com
+DOMAIN-SUFFIX,jules.google
+DOMAIN-SUFFIX,jules.google.com
+DOMAIN-SUFFIX,labs.google
+DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
+DOMAIN-SUFFIX,notebook.google
+DOMAIN-SUFFIX,notebook.google.com
+DOMAIN-SUFFIX,opal.google.com
+DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
+DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
+DOMAIN-SUFFIX,stitch.withgoogle.com
+DOMAIN,ai.google.dev
+DOMAIN,alkalicore-pa.clients6.google.com
+DOMAIN,alkalimakersuite-pa.clients6.google.com
+DOMAIN,alkalimakersuiteapplets.pa.clients6.google.com
+DOMAIN,antigravity-pa.googleapis.com
+DOMAIN,antigravity.googleapis.com
+DOMAIN,appsgenaiserver-pa.clients.google.com
+DOMAIN,appsgenaiserver-pa.clients6.google.com
+DOMAIN,appsgenaiserver-pa.googleapis.com
+DOMAIN,cloudaicompanion.googleapis.com
+DOMAIN,cloudcode-pa.googleapis.com
+DOMAIN,daily-cloudcode-pa.googleapis.com
+DOMAIN,geminiweb-pa.clients.google.com
+DOMAIN,geminiweb-pa.clients6.google.com
+DOMAIN,notebooklm-pa.googleapis.com
+DOMAIN,notebooklm.googleapis.com
+DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
+
+# xAI（Grok）
+DOMAIN-SUFFIX,grok.com
+DOMAIN-SUFFIX,grokipedia.com
+DOMAIN-SUFFIX,grokusercontent.com
+DOMAIN-SUFFIX,x.ai
+
+# Meta AI
+DOMAIN-SUFFIX,ai.meta.com
+DOMAIN-SUFFIX,aidemos.meta.com
+DOMAIN-SUFFIX,llama.com
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,metaaiusercontent.com
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,vibes.ai
+
+# Microsoft Copilot
+DOMAIN-SUFFIX,copilot.cloud.microsoft
+DOMAIN-SUFFIX,copilot.com
+DOMAIN-SUFFIX,copilot.microsoft.com
+
+# GitHub Copilot
+DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN,copilot-proxy.githubusercontent.com
+DOMAIN,copilot-telemetry-service.githubusercontent.com
+DOMAIN,copilot-telemetry.githubusercontent.com
+DOMAIN,copilotprodattachments.blob.core.windows.net
+DOMAIN,origin-tracker.githubusercontent.com
+DOMAIN-WILDCARD,production-copilot-host*.webpubsub.azure.com
+
+# Perplexity
+DOMAIN-SUFFIX,perplexity.ai
+DOMAIN-SUFFIX,perplexity.com
+DOMAIN-SUFFIX,pplx.ai
+DOMAIN,ppl-ai-file-upload.s3.amazonaws.com
+DOMAIN,pplx-res.cloudinary.com
+
+# Mistral
+DOMAIN-SUFFIX,mistral.ai
+
+# Apple Intelligence
+DOMAIN,apple-relay.apple.com
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,gspe1-ssl.ls.apple.com
+
+# Cursor（Grok Build）
+DOMAIN-SUFFIX,cursor-cdn.com
+DOMAIN-SUFFIX,cursor.com
+DOMAIN-SUFFIX,cursor.sh
+DOMAIN-SUFFIX,cursorapi.com
+DOMAIN-SUFFIX,cursorvm.com
+DOMAIN,accounts.spacexsi.com
+
+# Devin Desktop（原 Windsurf）
+DOMAIN-SUFFIX,codeium.com
+DOMAIN-SUFFIX,codeiumdata.com
+DOMAIN-SUFFIX,windsurf.com
+
+# JetBrains AI
+DOMAIN-SUFFIX,grazie.aws.intellij.net
+DOMAIN-SUFFIX,jetbrains.ai
+
+# AI 编程与应用生成
+DOMAIN-SUFFIX,bolt.new
+DOMAIN-SUFFIX,cline.bot
+DOMAIN-SUFFIX,coderabbit.ai
+DOMAIN-SUFFIX,commandcode.ai
+DOMAIN-SUFFIX,context7.com
+DOMAIN-SUFFIX,deepwiki.com
+DOMAIN-SUFFIX,deepwiki.org
+DOMAIN-SUFFIX,devin.ai
+DOMAIN-SUFFIX,kiro.dev
+DOMAIN-SUFFIX,lovable.dev
+DOMAIN-SUFFIX,opencode.ai
+DOMAIN-SUFFIX,plannotator.ai
+DOMAIN-SUFFIX,qoder.com
+DOMAIN-SUFFIX,v0.app
+
+# ByteDance AI 海外服务（Trae、Coze、Cici）
+DOMAIN-SUFFIX,cici.com
+DOMAIN-SUFFIX,ciciai.com
+DOMAIN-SUFFIX,ciciaicdn.com
+DOMAIN-SUFFIX,coze.com
+DOMAIN-SUFFIX,dola.com
+DOMAIN-SUFFIX,marscode.com
+DOMAIN-SUFFIX,trae.ai
+
+# Kimi、MiniMax 海外版
+DOMAIN-SUFFIX,hailuoai.video
+DOMAIN-SUFFIX,kimi.ai
+DOMAIN-SUFFIX,minimax.io
+DOMAIN-SUFFIX,moonshot.ai
+
+# 模型平台与 API
+DOMAIN-SUFFIX,cerebras.ai
+DOMAIN-SUFFIX,chutes.ai
+DOMAIN-SUFFIX,cohere.ai
+DOMAIN-SUFFIX,cohere.com
+DOMAIN-SUFFIX,fireworks.ai
+DOMAIN-SUFFIX,gateway.ai.cloudflare.com
+DOMAIN-SUFFIX,groq.com
+DOMAIN-SUFFIX,openrouter.ai
+DOMAIN-SUFFIX,replicate.com
+DOMAIN-SUFFIX,replicate.delivery
+DOMAIN-SUFFIX,together.ai
+DOMAIN-SUFFIX,together.xyz
+
+# Hugging Face
+DOMAIN-SUFFIX,hf.co
+DOMAIN-SUFFIX,hf.space
+DOMAIN-SUFFIX,huggingface.co
+
+# 图像、视频与音乐生成
+DOMAIN-SUFFIX,clipdrop.co
+DOMAIN-SUFFIX,heygen.com
+DOMAIN-SUFFIX,ideogram.ai
+DOMAIN-SUFFIX,kling.ai
+DOMAIN-SUFFIX,klingai.com
+DOMAIN-SUFFIX,krea.ai
+DOMAIN-SUFFIX,leonardo.ai
+DOMAIN-SUFFIX,lovart.ai
+DOMAIN-SUFFIX,lumalabs.ai
+DOMAIN-SUFFIX,magnific.com
+DOMAIN-SUFFIX,midjourney.com
+DOMAIN-SUFFIX,novelai.net
+DOMAIN-SUFFIX,openart.ai
+DOMAIN-SUFFIX,pika.art
+DOMAIN-SUFFIX,runway.com
+DOMAIN-SUFFIX,runwayml.com
+DOMAIN-SUFFIX,stability.ai
+DOMAIN-SUFFIX,suno.ai
+DOMAIN-SUFFIX,suno.com
+DOMAIN-SUFFIX,tapnow.ai
+DOMAIN-SUFFIX,tripo3d.ai
+DOMAIN-SUFFIX,udio.com
+
+# ElevenLabs
+DOMAIN-SUFFIX,elevenlabs.com
+DOMAIN-SUFFIX,elevenlabs.io
+DOMAIN-SUFFIX,elevenlabsusercontent.com
+
+# ComfyUI
+DOMAIN-SUFFIX,comfy.org
+
+# AI 搜索、助手与浏览器
+DOMAIN-SUFFIX,clawhub.ai
+DOMAIN-SUFFIX,diabrowser.com
+DOMAIN-SUFFIX,duck.ai
+DOMAIN-SUFFIX,genspark.ai
+DOMAIN-SUFFIX,openclaw.ai
+DOMAIN-SUFFIX,pi.ai
+DOMAIN-SUFFIX,sider.ai
+DOMAIN-SUFFIX,talkai.info
+DOMAIN-SUFFIX,you.com
+
+# Poe
+DOMAIN-SUFFIX,poe.com
+DOMAIN-SUFFIX,poecdn.net
+
+# Character.AI
+DOMAIN-SUFFIX,character.ai
+
+# Manus
+DOMAIN-SUFFIX,manus.ai
+DOMAIN-SUFFIX,manus.im
+DOMAIN-SUFFIX,manuscdn.com
+
+# YouMind
+DOMAIN-SUFFIX,youmind.ai
+DOMAIN-SUFFIX,youmind.com
+
+# 办公与写作
+DOMAIN-SUFFIX,dreamgen.com
+DOMAIN-SUFFIX,gamma.app
+DOMAIN-SUFFIX,jasper.ai
+DOMAIN-SUFFIX,notegpt.io
+DOMAIN-SUFFIX,otter.ai
+DOMAIN-SUFFIX,spicywriter.com
+DOMAIN-SUFFIX,syntx.ai
+
+# AI 开发框架与本地模型
+DOMAIN-SUFFIX,anythingllm.com
+DOMAIN-SUFFIX,arena.ai
+DOMAIN-SUFFIX,crewai.com
+DOMAIN-SUFFIX,dify.ai
+DOMAIN-SUFFIX,langchain.com
+DOMAIN-SUFFIX,lmstudio.ai
+DOMAIN-SUFFIX,nousresearch.com
+DOMAIN-SUFFIX,ollama.com

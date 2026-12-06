@@ -1,0 +1,40 @@
+# 名称：non_ip/apple
+# 说明：Apple 其余服务
+# 类型：RULE-SET
+# 条数：23
+# 更新：2026-12-06T00:58:46Z
+# 来源：本仓库手写 source/apple.list
+# 参考：v2fly/domain-list-community apple @-cn @-ads（MIT，https://github.com/v2fly/domain-list-community）
+
+# Apple 官网、账户与通用 CDN
+DOMAIN-SUFFIX,apple-livephotoskit.com
+DOMAIN-SUFFIX,apple.co
+DOMAIN-SUFFIX,apple.com
+DOMAIN-SUFFIX,apple.news
+DOMAIN-SUFFIX,axm-usercontent-apple.com
+DOMAIN-SUFFIX,cdn-apple.com
+
+# iCloud
+DOMAIN-SUFFIX,apzones.com
+DOMAIN-SUFFIX,icloud-content.com
+DOMAIN-SUFFIX,icloud-sandbox.com
+DOMAIN-SUFFIX,icloud.com
+DOMAIN-SUFFIX,mac.com
+DOMAIN-SUFFIX,me.com
+
+# App Store、Apple Music、Apple TV
+DOMAIN-SUFFIX,applemusic.com
+DOMAIN-SUFFIX,itunes.com
+DOMAIN-SUFFIX,mzstatic.com
+
+# Shazam
+DOMAIN-SUFFIX,shazam.com
+
+# Apple 开发者
+DOMAIN-SUFFIX,apple-cloudkit.com
+DOMAIN-SUFFIX,apple-mapkit.com
+DOMAIN-SUFFIX,swift.org
+DOMAIN-SUFFIX,webkit.org
+DOMAIN,notary-submissions-prod.s3-accelerate.amazonaws.com
+DOMAIN,notary-submissions-prod.s3.us-west-2.amazonaws.com
+DOMAIN,p-events-delivery.akamaized.net

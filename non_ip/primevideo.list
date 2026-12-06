@@ -1,0 +1,25 @@
+# 名称：non_ip/primevideo
+# 说明：Prime Video
+# 类型：RULE-SET
+# 条数：16
+# 更新：2026-12-06T00:58:46Z
+# 来源：本仓库手写 source/primevideo.list
+# 参考：v2fly/domain-list-community primevideo @-cn（MIT，https://github.com/v2fly/domain-list-community）
+
+# Prime Video
+DOMAIN-SUFFIX,aiv-cdn.net
+DOMAIN-SUFFIX,amazonvideo.com
+DOMAIN-SUFFIX,prime-video.amazon.dev
+DOMAIN-SUFFIX,primevideo.com
+DOMAIN-SUFFIX,pv-cdn.net
+DOMAIN,atv-ps-eu.amazon.co.uk
+DOMAIN,atv-ps-eu.amazon.com
+DOMAIN,atv-ps-eu.amazon.de
+DOMAIN,atv-ps-fe.amazon.co.jp
+DOMAIN,atv-ps-fe.amazon.com
+DOMAIN,atv-ps.amazon.com
+DOMAIN,d1v5ir2lpwr8os.cloudfront.net
+DOMAIN,d22qjgkvxw22r6.cloudfront.net
+DOMAIN,d25xi40x97liuc.cloudfront.net
+DOMAIN,d27xxe7juh1us6.cloudfront.net
+DOMAIN,dmqdd6hw24ucf.cloudfront.net

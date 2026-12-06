@@ -1,0 +1,12 @@
+# 名称：non_ip/bahamut
+# 说明：巴哈姆特动画疯
+# 类型：RULE-SET
+# 条数：3
+# 更新：2026-12-06T00:58:46Z
+# 来源：本仓库手写 source/bahamut.list
+# 参考：v2fly/domain-list-community bahamut（MIT，https://github.com/v2fly/domain-list-community）
+
+# 巴哈姆特动画疯
+DOMAIN-SUFFIX,bahamut.akamaized.net
+DOMAIN-SUFFIX,bahamut.com.tw
+DOMAIN-SUFFIX,gamer.com.tw

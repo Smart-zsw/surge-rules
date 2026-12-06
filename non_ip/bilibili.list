@@ -1,0 +1,24 @@
+# 名称：non_ip/bilibili
+# 说明：哔哩哔哩
+# 类型：RULE-SET
+# 条数：13
+# 更新：2026-12-06T00:58:46Z
+# 来源：本仓库手写 source/bilibili.list
+# 参考：v2fly/domain-list-community bilibili（MIT，https://github.com/v2fly/domain-list-community）
+
+# 哔哩哔哩
+DOMAIN-SUFFIX,b23.tv
+DOMAIN-SUFFIX,bili22.cn
+DOMAIN-SUFFIX,bili2233.cn
+DOMAIN-SUFFIX,bili23.cn
+DOMAIN-SUFFIX,bili33.cn
+DOMAIN-SUFFIX,biliapi.com
+DOMAIN-SUFFIX,biliapi.net
+DOMAIN-SUFFIX,bilibili.com
+
+# 哔哩哔哩 CDN
+DOMAIN-SUFFIX,biliimg.com
+DOMAIN-SUFFIX,bilivideo.cn
+DOMAIN-SUFFIX,bilivideo.com
+DOMAIN-SUFFIX,hdslb.com
+DOMAIN,upos-hz-mirrorakam.akamaized.net

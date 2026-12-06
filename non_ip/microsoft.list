@@ -1,0 +1,189 @@
+# 名称：non_ip/microsoft
+# 说明：Microsoft 其余服务
+# 类型：RULE-SET
+# 条数：160
+# 更新：2026-12-06T00:58:46Z
+# 来源：本仓库手写 source/microsoft.list
+# 参考：v2fly/domain-list-community microsoft @-cn @-ads（MIT，https://github.com/v2fly/domain-list-community）
+
+# Microsoft
+DOMAIN-SUFFIX,acompli.net
+DOMAIN-SUFFIX,aka.ms
+DOMAIN-SUFFIX,applicationinsights.io
+DOMAIN-SUFFIX,aria.ms
+DOMAIN-SUFFIX,aspnetcdn.com
+DOMAIN-SUFFIX,assets-yammer.com
+DOMAIN-SUFFIX,cloudappsecurity.com
+DOMAIN-SUFFIX,dynamics.com
+DOMAIN-SUFFIX,exp-tas.com
+DOMAIN-SUFFIX,footprintdns.com
+DOMAIN-SUFFIX,gfx.ms
+DOMAIN-SUFFIX,hotmail.com
+DOMAIN-SUFFIX,live.com
+DOMAIN-SUFFIX,live.net
+DOMAIN-SUFFIX,microsoft
+DOMAIN-SUFFIX,microsoft-falcon.io
+DOMAIN-SUFFIX,microsoft.com
+DOMAIN-SUFFIX,microsoft.io
+DOMAIN-SUFFIX,microsoft.net
+DOMAIN-SUFFIX,microsoft365.com
+DOMAIN-SUFFIX,microsoftadvertising.com
+DOMAIN-SUFFIX,microsoftapp.net
+DOMAIN-SUFFIX,microsoftcommunitytraining.com
+DOMAIN-SUFFIX,microsoftedge.com
+DOMAIN-SUFFIX,microsoftonline-p.com
+DOMAIN-SUFFIX,microsoftonline-p.net
+DOMAIN-SUFFIX,microsoftonline.com
+DOMAIN-SUFFIX,microsoftstore.com
+DOMAIN-SUFFIX,microsofttranslator.com
+DOMAIN-SUFFIX,microsoftusercontent.com
+DOMAIN-SUFFIX,ms-studiosmedia.com
+DOMAIN-SUFFIX,msauth.net
+DOMAIN-SUFFIX,msauthimages.net
+DOMAIN-SUFFIX,msecnd.net
+DOMAIN-SUFFIX,msedge.net
+DOMAIN-SUFFIX,msft.net
+DOMAIN-SUFFIX,msftauth.net
+DOMAIN-SUFFIX,msftauthimages.net
+DOMAIN-SUFFIX,msftconnecttest.com
+DOMAIN-SUFFIX,msftncsi.com
+DOMAIN-SUFFIX,msftstatic.com
+DOMAIN-SUFFIX,msgamestudios.com
+DOMAIN-SUFFIX,msidentity.com
+DOMAIN-SUFFIX,msocdn.com
+DOMAIN-SUFFIX,o365weve.com
+DOMAIN-SUFFIX,office.com
+DOMAIN-SUFFIX,office.net
+DOMAIN-SUFFIX,office365.com
+DOMAIN-SUFFIX,onenote.com
+DOMAIN-SUFFIX,onenote.net
+DOMAIN-SUFFIX,onmicrosoft.com
+DOMAIN-SUFFIX,outlook.com
+DOMAIN-SUFFIX,outlookmobile.com
+DOMAIN-SUFFIX,passport.net
+DOMAIN-SUFFIX,powerappscdn.net
+DOMAIN-SUFFIX,powerautomate.com
+DOMAIN-SUFFIX,powerbi.com
+DOMAIN-SUFFIX,powershellgallery.com
+DOMAIN-SUFFIX,pxt.io
+DOMAIN-SUFFIX,s-microsoft.com
+DOMAIN-SUFFIX,s-msft.com
+DOMAIN-SUFFIX,s-msn.com
+DOMAIN-SUFFIX,sfbassets.com
+DOMAIN-SUFFIX,sfbassets.net
+DOMAIN-SUFFIX,sfx.ms
+DOMAIN-SUFFIX,sharepoint.com
+DOMAIN-SUFFIX,sharepointonline.com
+DOMAIN-SUFFIX,skype.com
+DOMAIN-SUFFIX,skype.net
+DOMAIN-SUFFIX,skypeassets.com
+DOMAIN-SUFFIX,surface.com
+DOMAIN-SUFFIX,svc.ms
+DOMAIN-SUFFIX,sway-cdn.com
+DOMAIN-SUFFIX,sway-extensions.com
+DOMAIN-SUFFIX,sway.com
+DOMAIN-SUFFIX,sysinternals.com
+DOMAIN-SUFFIX,techhub.ms
+DOMAIN-SUFFIX,userpxt.io
+DOMAIN-SUFFIX,videoindexer.ai
+DOMAIN-SUFFIX,virtualearth.net
+DOMAIN-SUFFIX,wbd.ms
+DOMAIN-SUFFIX,windows.com
+DOMAIN-SUFFIX,windowssearch.com
+DOMAIN-SUFFIX,windowsupdate.com
+DOMAIN-SUFFIX,yammer.com
+DOMAIN-SUFFIX,yammerusercontent.com
+DOMAIN,enterpriseregistration.windows.net
+DOMAIN,img-prod-cms-rt-microsoft-com.akamaized.net
+DOMAIN,img-s-msn-com.akamaized.net
+DOMAIN,login.windows.net
+DOMAIN,mwf-service.akamaized.net
+DOMAIN,officecdn-microsoft-com.akamaized.net
+DOMAIN,otelrules.azureedge.net
+DOMAIN,partnerservices.getmicrosoftkey.com
+DOMAIN,spoprod-a.akamaihd.net
+DOMAIN,statics-marketingsites-eas-ms-com.akamaized.net
+DOMAIN,statics-marketingsites-eus-ms-com.akamaized.net
+DOMAIN,statics-marketingsites-wcus-ms-com.akamaized.net
+
+# Azure
+DOMAIN-SUFFIX,aadrm.com
+DOMAIN-SUFFIX,azure-apim.net
+DOMAIN-SUFFIX,azure.com
+DOMAIN-SUFFIX,azure.net
+DOMAIN-SUFFIX,azureiotcentral.com
+DOMAIN-SUFFIX,azurerms.com
+DOMAIN-SUFFIX,botframework.com
+DOMAIN-SUFFIX,microsoftazuread-sso.com
+DOMAIN-SUFFIX,playfab.com
+DOMAIN-SUFFIX,playfabapi.com
+DOMAIN-SUFFIX,windowsazure.com
+DOMAIN,catalogartifact.azureedge.net
+
+# Bing
+DOMAIN-SUFFIX,bing.com
+DOMAIN-SUFFIX,bing.net
+DOMAIN-SUFFIX,bingapis.com
+DOMAIN-SUFFIX,bingapistatistics.com
+DOMAIN-SUFFIX,bingsandbox.com
+DOMAIN-SUFFIX,bingstatic.com
+
+# Microsoft 开发者（Visual Studio、VS Code 等）
+DOMAIN-SUFFIX,adaptivecards.io
+DOMAIN-SUFFIX,api-extractor.com
+DOMAIN-SUFFIX,apisof.net
+DOMAIN-SUFFIX,appcenter.ms
+DOMAIN-SUFFIX,dot.net
+DOMAIN-SUFFIX,jwt.ms
+DOMAIN-SUFFIX,mono-project.com
+DOMAIN-SUFFIX,msdn.com
+DOMAIN-SUFFIX,nuget.org
+DOMAIN-SUFFIX,nugettest.org
+DOMAIN-SUFFIX,poshtestgallery.com
+DOMAIN-SUFFIX,pwabuilder.com
+DOMAIN-SUFFIX,visualstudio.com
+DOMAIN-SUFFIX,vsassets.io
+DOMAIN-SUFFIX,vscode-cdn.net
+DOMAIN-SUFFIX,vscode-unpkg.net
+DOMAIN-SUFFIX,vscode.dev
+DOMAIN-SUFFIX,vscodeedu.com
+
+# Microsoft 证书服务
+DOMAIN-SUFFIX,msocsp.com
+
+# MSN
+DOMAIN-SUFFIX,microsoftnews.com
+DOMAIN-SUFFIX,microsoftstart.com
+DOMAIN-SUFFIX,msn.com
+DOMAIN-SUFFIX,start.com
+
+# OneDrive
+DOMAIN-SUFFIX,1drv.com
+DOMAIN-SUFFIX,1drv.ms
+DOMAIN-SUFFIX,onedrive.com
+
+# Xbox
+DOMAIN-SUFFIX,gamepass.com
+DOMAIN-SUFFIX,xbox.com
+DOMAIN-SUFFIX,xboxab.com
+DOMAIN-SUFFIX,xboxgamestudios.com
+DOMAIN-SUFFIX,xboxlive.com
+DOMAIN-SUFFIX,xboxservices.com
+
+# Bethesda
+DOMAIN-SUFFIX,bethesda.net
+DOMAIN-SUFFIX,bethesdagamestudios.com
+DOMAIN-SUFFIX,bethsoft.com
+DOMAIN-SUFFIX,doom.com
+DOMAIN-SUFFIX,elderscrolls.com
+
+# Forza
+DOMAIN-SUFFIX,forza.net
+DOMAIN-SUFFIX,forzamotorsport.net
+
+# Mojang（Minecraft）
+DOMAIN-SUFFIX,minecraft-services.net
+DOMAIN-SUFFIX,minecraft.net
+DOMAIN-SUFFIX,minecraftservices.com
+DOMAIN-SUFFIX,minecraftshop.com
+DOMAIN-SUFFIX,mojang.com

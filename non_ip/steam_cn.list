@@ -1,0 +1,28 @@
+# 名称：non_ip/steam_cn
+# 说明：Steam 直连部分：国区站点、国内 CDN、下载 CDN 与连接服务器
+# 类型：RULE-SET
+# 条数：17
+# 更新：2026-12-06T00:58:46Z
+# 来源：本仓库手写 source/steam_cn.list
+# 参考：v2fly/domain-list-community steam @cn（MIT，https://github.com/v2fly/domain-list-community）
+
+# 国区站点与国内 CDN
+DOMAIN-SUFFIX,client-update.queniuqe.com
+DOMAIN-SUFFIX,csgo.com.cn
+DOMAIN-SUFFIX,dl.steam.clngaa.com
+DOMAIN-SUFFIX,dota2.com.cn
+DOMAIN-SUFFIX,gstore.val.manlaxy.com
+DOMAIN-SUFFIX,st.dl.bscstorage.net
+DOMAIN-SUFFIX,st.dl.eccdnx.com
+DOMAIN-SUFFIX,steam.nsclouds.cn
+DOMAIN-SUFFIX,steamchina.com
+DOMAIN-SUFFIX,wmsjsteam.com
+DOMAIN,lv.queniujq.cn
+DOMAIN,xz.pphimalayanrt.com
+
+# 下载 CDN 与连接服务器
+DOMAIN-SUFFIX,steamcontent.com
+DOMAIN-SUFFIX,steamserver.net
+DOMAIN,steampipe-kr.akamaized.net
+DOMAIN,steampipe-partner.akamaized.net
+DOMAIN,steampipe.akamaized.net

@@ -1,0 +1,15 @@
+# 名称：non_ip/hbo
+# 说明：HBO Max
+# 类型：RULE-SET
+# 条数：6
+# 更新：2026-12-06T00:58:46Z
+# 来源：本仓库手写 source/hbo.list
+# 参考：v2fly/domain-list-community hbo（MIT，https://github.com/v2fly/domain-list-community）
+
+# HBO Max
+DOMAIN-SUFFIX,discomax.com
+DOMAIN-SUFFIX,h264.io
+DOMAIN-SUFFIX,hbo.com
+DOMAIN-SUFFIX,hbomax.com
+DOMAIN-SUFFIX,max.com
+DOMAIN,beam-images.warnermediacdn.com

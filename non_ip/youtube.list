@@ -1,0 +1,22 @@
+# 名称：non_ip/youtube
+# 说明：YouTube
+# 类型：RULE-SET
+# 条数：13
+# 更新：2026-12-06T00:58:46Z
+# 来源：本仓库手写 source/youtube.list
+# 参考：v2fly/domain-list-community youtube @-cn @-ads（MIT，https://github.com/v2fly/domain-list-community）
+
+# YouTube
+DOMAIN-SUFFIX,ggpht.com
+DOMAIN-SUFFIX,googlevideo.com
+DOMAIN-SUFFIX,youtu.be
+DOMAIN-SUFFIX,youtube
+DOMAIN-SUFFIX,youtube-nocookie.com
+DOMAIN-SUFFIX,youtube.com
+DOMAIN-SUFFIX,youtube.googleapis.com
+DOMAIN-SUFFIX,youtubeembeddedplayer.googleapis.com
+DOMAIN-SUFFIX,youtubei-att.googleapis.com
+DOMAIN-SUFFIX,youtubei.googleapis.com
+DOMAIN-SUFFIX,youtubekids.com
+DOMAIN-SUFFIX,ytimg.com
+DOMAIN,yt3.googleusercontent.com
