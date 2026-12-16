@@ -14,7 +14,7 @@ Surge 专用的分流规则集与策略组。
 https://raw.githubusercontent.com/Smart-zsw/surge-rules/release/Surge.conf
 ```
 
-**新建配置**：在 Surge 中「从 URL 安装配置」，同步 `[Proxy Group]` 与 `[Rule]`，不同步 `[Proxy]`，节点留在本地。节点可手动添加，也可由订阅工具写入，例如 [Aether](https://github.com/Smart-zsw/Aether)。
+**新建配置**：在 Surge 中「从 URL 安装配置」（Surge Mac 6.0 / iOS 6.1 及以上），同步 `[Proxy Group]` 与 `[Rule]`，不同步 `[Proxy]`，节点留在本地。节点可手动添加，也可由订阅工具写入，例如 [Aether](https://github.com/Smart-zsw/Aether)。
 
 **已有配置**：在两段中引用上述地址，自己的规则写在 `#!include` 之上：
 
@@ -99,7 +99,8 @@ node scripts/build.mjs --base https://example.com/release/
   - 模板与 `rulesets.json` 不一致；
   - 哨兵域名不在预期的规则集里；
   - 生成的规则集比上次发布缩水超过 30%。
-- **上游跟进**：手写规则集的 `watch` 指定对照的上游列表，构建时与上次发布的快照对比，列出上游的新增与删除供人工处理。
+- **上游跟进**：手写规则集的 `watch` 指定对照的上游列表，构建时与上次发布的快照对比，上游的新增与删除记入仓库的「规则待处理」Issue。
+- **失效检查**：每周查询手写规则集中的域名，已不存在的同样记入该 Issue。
 - **自动发布**：GitHub Actions 每天北京时间 3:17 运行，也可手动触发，main 分支有推送时同样运行；结果以单个提交推送到 `release` 分支。
 
 ## 许可证

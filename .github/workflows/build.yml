@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: release
@@ -33,7 +34,7 @@ jobs:
           if [ "$code" = 404 ]; then rm -f "$RUNNER_TEMP/previous.json"; echo '首次发布'; elif [ "$code" != 200 ]; then echo "下载失败（HTTP $code）"; exit 1; fi
 
       - name: 生成
-        run: node scripts/build.mjs --previous "$RUNNER_TEMP/previous.json"
+        run: node scripts/build.mjs --previous "$RUNNER_TEMP/previous.json" --report "$RUNNER_TEMP/report.md"
 
       - name: 发布到 release 分支
         run: |
@@ -44,3 +45,8 @@ jobs:
           git add -A
           git commit -q -m "规则集 $(date -u +%Y-%m-%d)"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" release
+
+      - name: 上游变化记入 Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/report-issue.sh "$RUNNER_TEMP/report.md"

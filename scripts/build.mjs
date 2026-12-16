@@ -5,12 +5,12 @@
  *   dist/ip/<名称>.list         由上游数据生成
  *   dist/Surge.conf             由 template/Surge.conf 生成，其中的 {{BASE}} 替换为发布地址
  *   dist/index.json             各规则集的条数与 watch 指向的上游条目，下次构建时用于缩水检查与上游对比
- * 规则集定义见 rulesets.json。手写规则集带 watch 时，与上次构建时的上游快照对比，列出上游新增而手写尚未收录、
- * 以及上游已删除而手写仍保留的条目，供人工处理；对比结果只做提示，不影响发布。
+ * 规则集定义见 rulesets.json。手写规则集带 watch 时，与上次构建时的上游快照对比，找出上游新增而手写尚未收录、
+ * 以及上游已删除而手写仍保留的条目：打印出来，并在用 --report 指定文件时写成 Markdown 报告，只做提示、不影响发布。
  * 以下情况报错退出，不写出任何文件：来源下载失败、规则集为空、手写规则有误或永远不会命中、与模板引用不一致、
  * 哨兵域名不在预期的规则集里、生成的规则集比上次缩水超过 30%。
  *
- * 用法：node scripts/build.mjs [--base <发布地址>] [--previous <上次的 index.json>]
+ * 用法：node scripts/build.mjs [--base <发布地址>] [--previous <上次的 index.json>] [--report <上游变化报告>]
  *   --base 缺省时取 https://raw.githubusercontent.com/$GITHUB_REPOSITORY/release/
  */
 import fs from 'node:fs';
@@ -24,7 +24,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SHRINK_LIMIT = 0.3;
 const TYPE_LABEL = { non_ip: 'RULE-SET', domainset: 'DOMAIN-SET', ip: 'RULE-SET' };
 
-const { values: args } = parseArgs({ options: { base: { type: 'string' }, previous: { type: 'string' } } });
+const { values: args } = parseArgs({ options: { base: { type: 'string' }, previous: { type: 'string' }, report: { type: 'string' } } });
 const repo = process.env.GITHUB_REPOSITORY;
 const base = args.base || (repo ? 'https://raw.githubusercontent.com/' + repo + '/release/' : null);
 if (!base) throw new Error('缺少发布地址：请用 --base 指定，或设置 GITHUB_REPOSITORY');
@@ -228,8 +228,9 @@ async function build() {
   const snap = await watchSnapshot(entriesOf);
   if (!prevIndex.watch) console.log('\n没有上次的上游快照，本次只记录，不对比');
   const report = compareUpstream(snap, prevIndex.watch || {}, handwritten);
+  const md = [];
   if (report.length) {
-    const md = ['## 上游变化', '', '新增条目要收录就加到对应的 `source/<名称>.list`；已删除的条目确认失效后从手写文件中删掉。', ''];
+    md.push('## 上游变化', '', '新增条目要收录就加到对应的 `source/<名称>.list`；已删除的条目确认失效后从手写文件中删掉。', '');
     for (const { name, added, removed } of report) {
       for (const [label, list] of [['上游新增', added], ['上游已删除、手写文件中仍有', removed]]) {
         if (!list.length) continue;
@@ -237,7 +238,6 @@ async function build() {
         md.push('### ' + name + '：' + label + '（' + list.length + ' 条）', '', '```', ...list, '```', '');
       }
     }
-    if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md.join('\n') + '\n');
   } else if (prevIndex.watch) console.log('\n上游没有需要处理的变化');
 
   outputs.push({ file: 'Surge.conf', text: template.replaceAll('{{BASE}}', base) });
@@ -251,6 +251,7 @@ async function build() {
     fs.mkdirSync(path.dirname(p), { recursive: true });
     fs.writeFileSync(p, text);
   }
+  if (args.report && md.length) fs.writeFileSync(args.report, md.join('\n'));
 }
 
 build().catch(e => { console.error(e.message); process.exit(1); });
