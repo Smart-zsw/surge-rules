@@ -1,7 +1,7 @@
 /**
  * 生成规则集与配置，写入 dist/：
  *   dist/non_ip/<名称>.list     手写规则集（source/<名称>.list），校验后原样输出，加上统一的文件头
- *   dist/domainset/<名称>.list  由上游数据生成；domestic_override 由 domestic 与 global 推导
+ *   dist/domainset/<名称>.list  由上游数据与 source/patch/ 中的人工修正生成；domestic_override 由 domestic 与 global 推导
  *   dist/ip/<名称>.list         由上游数据生成
  *   dist/Surge.conf             由 template/Surge.conf 生成，其中的 {{BASE}} 替换为发布地址
  *   dist/index.json             各规则集的条数与 watch 指向的上游条目，下次构建时用于缩水检查与上游对比
@@ -18,7 +18,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { RuleBag, render, countOf, covers, shadowedWithin, normalizeEntry } from './lib/normalize.mjs';
-import { loadSources, describeSpec, parseLocal, LOCAL_TYPES } from './lib/sources.mjs';
+import { loadSources, describeSpec, parseLocal, parseSpec, LOCAL_TYPES } from './lib/sources.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SHRINK_LIMIT = 0.3;
@@ -122,22 +122,53 @@ const CNAME_ZONES = ['akadns.net', 'akamaiedge.net', 'edgekey.net', 'edgesuite.n
 const cnameZones = new RuleBag();
 for (const z of CNAME_ZONES) cnameZones.add('suffix', z);
 
-/** 汇总一个上游规则集：合并来源，去掉排除来源覆盖的条目与 CNAME 区域。 */
-async function collect(id, type, def, entriesOf) {
-  const bag = new RuleBag(), ex = new RuleBag();
+/**
+ * 汇总一个上游规则集：合并来源，去掉排除来源覆盖的条目与 CNAME 区域。
+ * local: 来源是人工修正，在排除之后加入，不受排除影响。patchUse 记录每条修正是否仍起作用：
+ * 加入的条目上游尚未收录、排除的条目在上游中确实去掉了内容，才算起作用。
+ */
+async function collect(id, type, def, entriesOf, patchUse) {
+  const bag = new RuleBag(), ex = new RuleBag(), local = [];
+  const exLocal = new Map();
   const skipped = { regexp: 0, keyword: 0 };
+  const use = (spec, kind, v, used) => {
+    const key = spec + ' ' + SURGE_TYPE[kind] + ',' + v;
+    patchUse.set(key, (patchUse.get(key) || false) || used);
+  };
   for (const spec of def.from) {
     const r = await entriesOf(spec, type);
     skipped.regexp += r.skipped.regexp;
     skipped.keyword += r.skipped.keyword;
+    const isLocal = parseSpec(spec).kind === 'local';
     for (const [kind, value] of r.entries) {
-      try { bag.add(kind, value); } catch (e) { throw new Error(id + '（' + spec + '）：' + e.message); }
+      try {
+        if (isLocal) local.push([spec, ...normalizeEntry(kind, value)]); else bag.add(kind, value);
+      } catch (e) { throw new Error(id + '（' + spec + '）：' + e.message); }
     }
   }
-  for (const spec of def.exclude || []) for (const [kind, value] of (await entriesOf(spec, type)).entries) ex.add(kind, value);
+  for (const spec of def.exclude || []) {
+    const isLocal = parseSpec(spec).kind === 'local';
+    for (const [kind, value] of (await entriesOf(spec, type)).entries) {
+      const [k, v] = normalizeEntry(kind, value);
+      ex.add(k, v);
+      if (isLocal) exLocal.set(k + ':' + v, { spec, kind: k, v, used: false });
+    }
+  }
   for (const [kind, set] of Object.entries(bag.items)) {
     if (kind === 'cidr4' || kind === 'cidr6') continue;
-    for (const v of set) if (covers(ex.items, kind, v) || covers(cnameZones.items, kind, v)) set.delete(v);
+    for (const v of set) {
+      if (covers(cnameZones.items, kind, v)) { set.delete(v); continue; }
+      if (!covers(ex.items, kind, v)) continue;
+      set.delete(v);
+      for (let d = v; d; d = d.includes('.') ? d.slice(d.indexOf('.') + 1) : '') {
+        for (const k of ['suffix:' + d, ...(d === v && kind === 'full' ? ['full:' + d] : [])]) if (exLocal.has(k)) exLocal.get(k).used = true;
+      }
+    }
+  }
+  for (const { spec, kind, v, used } of exLocal.values()) use(spec, kind, v, used);
+  for (const [spec, kind, v] of local) {
+    use(spec, kind, v, !covers(bag.items, kind, v));
+    bag.add(kind, v);
   }
   return { items: bag.finalize(), skipped };
 }
@@ -188,9 +219,9 @@ async function build() {
   const outputs = [], index = {}, problems = [];
 
   // 先生成上游部分，派生规则集依赖它们的结果
-  const built = new Map();
+  const built = new Map(), patchUse = new Map();
   for (const [type, sets] of Object.entries(defs)) {
-    for (const [name, def] of Object.entries(sets)) if (def.from) built.set(type + '/' + name, await collect(type + '/' + name, type, def, entriesOf));
+    for (const [name, def] of Object.entries(sets)) if (def.from) built.set(type + '/' + name, await collect(type + '/' + name, type, def, entriesOf, patchUse));
   }
   for (const [type, sets] of Object.entries(defs)) {
     for (const [name, def] of Object.entries(sets)) if (def.derived) built.set(type + '/' + name, await domesticOverride(built, entriesOf, handwritten));
@@ -229,6 +260,11 @@ async function build() {
   if (!prevIndex.watch) console.log('\n没有上次的上游快照，本次只记录，不对比');
   const report = compareUpstream(snap, prevIndex.watch || {}, handwritten);
   const md = [];
+  const stale = [...patchUse].filter(([, used]) => !used).map(([key]) => key.replace(/^local:(\S+) /, 'source/$1.list：'));
+  if (stale.length) {
+    console.log('\n修正已不起作用（上游已正确归类）：\n  ' + stale.join('\n  '));
+    md.push('## 修正已不起作用', '', '上游已正确归类，可以从修正文件中删掉。', '', '```', ...stale, '```', '');
+  }
   if (report.length) {
     md.push('## 上游变化', '', '新增条目要收录就加到对应的 `source/<名称>.list`；已删除的条目确认失效后从手写文件中删掉。', '');
     for (const { name, added, removed } of report) {

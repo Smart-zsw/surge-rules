@@ -19,9 +19,9 @@
     "microsoft": {"desc": "Microsoft 其余服务", "source": "microsoft", "watch": ["v2fly:microsoft @-cn @-ads"]}
   },
   "domainset": {
-    "global": {"desc": "其余境外服务（Google 全部按境外处理）", "from": ["v2fly:geolocation-!cn @-cn", "v2fly:google"]},
+    "global": {"desc": "其余境外服务（Google 全部按境外处理）", "from": ["v2fly:geolocation-!cn @-cn", "v2fly:google"], "exclude": ["local:patch/domestic"]},
     "domestic_override": {"desc": "境外服务在国内的节点：位于 global 父域之下的国内域名", "derived": true},
-    "domestic": {"desc": "国内服务", "from": ["v2fly:geolocation-cn", "v2fly:geolocation-!cn @cn", "china-list"], "exclude": ["gfw"]}
+    "domestic": {"desc": "国内服务", "from": ["v2fly:geolocation-cn", "v2fly:geolocation-!cn @cn", "china-list", "local:patch/domestic"], "exclude": ["gfw"]}
   },
   "ip": {
     "telegram": {"desc": "Telegram 服务器 IP", "from": ["telegram-cidr"]},

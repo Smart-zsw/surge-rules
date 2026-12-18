@@ -76,8 +76,8 @@ DOMAIN-SUFFIX,example.com,DIRECT
 | 规则集 | 来源 | 许可证 |
 |---|---|---|
 | `non_ip/*` | 本仓库手写，参考 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) | GPL-3.0 |
-| `domainset/global` | v2fly `geolocation-!cn`（不含 `@cn`）与 `google` | MIT |
-| `domainset/domestic` | v2fly `geolocation-cn`、`geolocation-!cn @cn`，[dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list)；去除 [v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat) gfw 列表中的域名 | MIT、WTFPL、GPL-3.0 |
+| `domainset/global` | v2fly `geolocation-!cn`（不含 `@cn`）与 `google`；去除 `source/patch/domestic.list` 中的域名 | MIT |
+| `domainset/domestic` | v2fly `geolocation-cn`、`geolocation-!cn @cn`，[dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list)；去除 [v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat) gfw 列表中的域名；加入 `source/patch/domestic.list` | MIT、WTFPL、GPL-3.0 |
 | `domainset/domestic_override` | 由 domestic 与 global 推导 | — |
 | `ip/china`、`ip/netflix` | [Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip) | CC BY-SA 4.0 |
 | `ip/telegram` | [Telegram](https://core.telegram.org/resources/cidr.txt) | — |
@@ -92,6 +92,7 @@ node scripts/build.mjs --base https://example.com/release/
 ```
 
 - **手写规则集**：`source/<名称>.list`，每行一条 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD` 或 `DOMAIN-WILDCARD`，不带策略，按 `# 名称` 分段。
+- **修正上游归类**：上游归为境外、实际在国内的域名写入 `source/patch/domestic.list`，构建时加入 domestic 并从 global 去掉。上游改正后，构建会提示该条修正可以删除。
 - **新增规则集**：在 `rulesets.json` 中定义，并在 `template/Surge.conf` 中引用。
 - **构建检查**：以下情况报错且不发布：
   - 来源下载失败或规则集为空；
@@ -99,8 +100,8 @@ node scripts/build.mjs --base https://example.com/release/
   - 模板与 `rulesets.json` 不一致；
   - 哨兵域名不在预期的规则集里；
   - 生成的规则集比上次发布缩水超过 30%。
-- **上游跟进**：手写规则集的 `watch` 指定对照的上游列表，构建时与上次发布的快照对比，上游的新增与删除记入仓库的「规则待处理」Issue。
-- **失效检查**：每周查询手写规则集中的域名，已不存在的同样记入该 Issue。
+- **上游跟进**：手写规则集的 `watch` 指定对照的上游列表，构建时与上次发布的快照对比，上游的新增与删除，以及已不起作用的修正，记入仓库的「规则待处理」Issue。
+- **失效检查**：每周查询 `source/` 下所有文件中的域名，已不存在的同样记入该 Issue。
 - **自动发布**：GitHub Actions 每天北京时间 3:17 运行，也可手动触发，main 分支有推送时同样运行；结果以单个提交推送到 `release` 分支。
 
 ## 许可证

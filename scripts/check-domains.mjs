@@ -1,5 +1,5 @@
 /**
- * 检查手写规则集（source/*.list）中已不存在的域名，经 Google 与 Cloudflare 的 DoH 查询，两边都返回 NXDOMAIN 才算：
+ * 检查 source/ 下所有手写文件（规则集与修正）中已不存在的域名，经 Google 与 Cloudflare 的 DoH 查询，两边都返回 NXDOMAIN 才算：
  *   DOMAIN         主机名本身不存在；
  *   DOMAIN-SUFFIX  只在整个域名未注册时算（NXDOMAIN 的授权区是注册局一级）。部分权威 DNS 对「自身没有记录、
  *                  只有下级在用」的名称也返回 NXDOMAIN（如 steam.nsclouds.cn），这类不算。
@@ -51,12 +51,11 @@ async function isDead(name, kind) {
 }
 
 async function main() {
-  const defs = JSON.parse(fs.readFileSync(path.join(root, 'rulesets.json'), 'utf8'));
   const names = new Map();
-  for (const [name, def] of Object.entries(defs.non_ip)) {
-    const file = 'source/' + def.source + '.list';
-    for (const [kind, value] of parseLocal(fs.readFileSync(path.join(root, file), 'utf8'), file)) {
-      if (kind === 'full' || kind === 'suffix') names.set(value.toLowerCase(), { list: name, kind });
+  for (const file of fs.readdirSync(path.join(root, 'source'), { recursive: true }).filter(f => f.endsWith('.list')).sort()) {
+    const label = 'source/' + file;
+    for (const [kind, value] of parseLocal(fs.readFileSync(path.join(root, 'source', file), 'utf8'), label)) {
+      if (kind === 'full' || kind === 'suffix') names.set(value.toLowerCase(), { list: label, kind });
     }
   }
   const queue = [...names.keys()], dead = [];
@@ -69,7 +68,7 @@ async function main() {
   if (!dead.length) return;
   const byList = new Map();
   for (const d of dead.sort()) byList.set(names.get(d).list, [...(byList.get(names.get(d).list) || []), d]);
-  const md = ['## 不存在的域名', '', '确认失效后从对应的 `source/<名称>.list` 中删掉。', ''];
+  const md = ['## 不存在的域名', '', '确认失效后从对应的文件中删掉。', ''];
   for (const [list, ds] of byList) {
     console.log('\n' + list + '：\n  ' + ds.join('\n  '));
     md.push('### ' + list + '（' + ds.length + ' 条）', '', '```', ...ds, '```', '');

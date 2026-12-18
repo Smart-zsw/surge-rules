@@ -6,7 +6,11 @@
  *   geoip:<名称>                       Loyalsoldier/geoip 的 text/<名称>.txt
  *   telegram-cidr                      Telegram 官方公布的 IP 段
  *   gfw                                Loyalsoldier/v2ray-rules-dat 的 gfw.txt（被墙域名）
+ *   local:<路径>                       本仓库 source/<路径>.list，写法与手写规则集相同
  */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { readTarGz } from './tar.mjs';
 import { loadV2fly, regexpToWildcard } from './v2fly.mjs';
 
@@ -33,12 +37,14 @@ const UPSTREAM = {
   },
 };
 
-function parseSpec(spec) {
+const sourceDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../source');
+
+export function parseSpec(spec) {
   const m = /^([a-z0-9-]+)(?::(.+))?$/.exec(spec.trim());
   if (!m) throw new Error('无法识别的来源：' + spec);
   const [, kind, arg] = m;
-  if (!UPSTREAM[kind]) throw new Error('未知的来源：' + spec);
-  if ((kind === 'v2fly' || kind === 'geoip') && !arg) throw new Error('来源缺少名称：' + spec);
+  if (kind !== 'local' && !UPSTREAM[kind]) throw new Error('未知的来源：' + spec);
+  if ((kind === 'v2fly' || kind === 'geoip' || kind === 'local') && !arg) throw new Error('来源缺少名称：' + spec);
   return { kind, arg: arg ? arg.trim() : '' };
 }
 
@@ -131,6 +137,9 @@ export async function loadSources(specs) {
     } else if (kind === 'geoip' || kind === 'telegram-cidr') {
       const url = kind === 'geoip' ? UPSTREAM.geoip.url(arg) : UPSTREAM[kind].url;
       entries = textLines(await fetchOnce(url)).map(l => ['cidr', l]);
+    } else {
+      const file = 'source/' + arg + '.list';
+      entries = parseLocal(fs.readFileSync(path.join(sourceDir, arg + '.list'), 'utf8'), file);
     }
     if (!entries.length) throw new Error(spec + ' 没有任何条目');
     return { entries, skipped };
@@ -140,6 +149,7 @@ export async function loadSources(specs) {
 /** 文件头里展示的来源说明。 */
 export function describeSpec(spec) {
   const { kind, arg } = parseSpec(spec);
+  if (kind === 'local') return '本仓库 source/' + arg + '.list';
   const u = UPSTREAM[kind];
   const name = kind === 'v2fly' ? 'v2fly/domain-list-community ' + arg
     : kind === 'geoip' ? 'Loyalsoldier/geoip ' + arg

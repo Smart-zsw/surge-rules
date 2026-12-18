@@ -1,0 +1,4 @@
+# 上游归为境外、实际在国内提供服务的域名：加入 domainset/domestic，并从 domainset/global 中去掉
+
+# 北京环球度假区（v2fly 归在 nbcuniversal，阿里云国内 CDN）
+DOMAIN-SUFFIX,universalbeijingresort.com
