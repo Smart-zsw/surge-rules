@@ -2,6 +2,7 @@
   "non_ip": {
     "ai": {"desc": "境外 AI 服务与 Apple Intelligence", "source": "ai", "watch": ["v2fly:category-ai-!cn @-ads", "v2fly:apple-intelligence"]},
     "youtube": {"desc": "YouTube", "source": "youtube", "watch": ["v2fly:youtube @-cn @-ads"]},
+    "google": {"desc": "Google（AI 与 YouTube 除外）", "source": "google", "watch": ["v2fly:google"]},
     "netflix": {"desc": "Netflix", "source": "netflix", "watch": ["v2fly:netflix"]},
     "disney": {"desc": "Disney+", "source": "disney", "watch": ["v2fly:disney @-cn @-ads"]},
     "hbo": {"desc": "HBO Max", "source": "hbo", "watch": ["v2fly:hbo"]},

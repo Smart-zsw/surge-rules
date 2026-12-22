@@ -43,6 +43,7 @@ DOMAIN-SUFFIX,example.com,DIRECT
 | HK、TW、JP、SG、US | smart | — | 按节点名称筛选的地区组 |
 | AI | select | Stable | 境外 AI 服务，不含港澳俄节点 |
 | YouTube、Netflix、Disney+、HBO Max、Prime Video、Spotify | select | Proxy | 按地区或单个节点切换 |
+| Google | select | Proxy | 搜索、账号、Gmail、Play 等，不含 AI 与 YouTube；可切 Stable，与 AI 的默认出口一致 |
 | TikTok | select | Stable | 不含港澳俄节点 |
 | Bahamut | select | TW | 仅限台港 |
 | Bilibili | select | DIRECT | 港澳台限定内容时切换 |
@@ -59,12 +60,12 @@ DOMAIN-SUFFIX,example.com,DIRECT
 | 规则集 | 策略 | 说明 |
 |---|---|---|
 | `non_ip/ai` | AI | |
-| `non_ip/youtube`、`netflix`、`disney`、`hbo`、`primevideo`、`tiktok`、`spotify`、`bahamut`、`bilibili` | 同名分组 | |
+| `non_ip/youtube`、`google`、`netflix`、`disney`、`hbo`、`primevideo`、`tiktok`、`spotify`、`bahamut`、`bilibili` | 同名分组 | |
 | `non_ip/steam_cn` → `steam` | DIRECT → Steam | 国区站点、下载 CDN 与连接服务器直连 |
 | `non_ip/apple_cn` → `apple` | DIRECT → Apple | 国内可直连的 Apple 服务 |
 | `non_ip/microsoft_cn` → `onedrive` → `microsoft` | DIRECT → OneDrive → Microsoft | 世纪互联运营的服务与系统更新下载直连 |
 | `domainset/domestic_override` | DIRECT | 境外服务在国内的节点，先于 global 匹配 |
-| `domainset/global` | Proxy | 其余境外服务，含全部 Google |
+| `domainset/global` | Proxy | 其余境外服务 |
 | `domainset/domestic` | DIRECT | 国内服务 |
 | `ip/telegram`、`ip/netflix` | Proxy、Netflix | `no-resolve` |
 | `IP-ASN,32590` | DIRECT | Valve，`no-resolve` |
