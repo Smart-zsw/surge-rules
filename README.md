@@ -14,7 +14,7 @@ Surge 专用的分流规则集与策略组。
 https://raw.githubusercontent.com/Smart-zsw/surge-rules/release/Surge.conf
 ```
 
-**新建配置**：在 Surge 中「从 URL 安装配置」（Surge Mac 6.0 / iOS 6.1 及以上），同步 `[Proxy Group]` 与 `[Rule]`，不同步 `[Proxy]`，节点留在本地。节点可手动添加，也可由订阅工具写入，例如 [Aether](https://github.com/Smart-zsw/Aether)。
+**新建配置**：在 Surge 中「从 URL 安装配置」（Surge Mac 6.0 / iOS 6.1 及以上），只勾选同步 `[Proxy Group]` 与 `[Rule]`。`[General]` 与 `[Proxy]` 不勾选，复制为本地内容：前者是可自行修改的基本设置，后者用于存放节点。节点可手动添加，也可由订阅工具写入，例如 [Aether](https://github.com/Smart-zsw/Aether)。
 
 **已有配置**：在两段中引用上述地址，自己的规则写在 `#!include` 之上：
 
