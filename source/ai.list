@@ -152,6 +152,7 @@ DOMAIN-SUFFIX,opencode.ai
 DOMAIN-SUFFIX,plannotator.ai
 DOMAIN-SUFFIX,qoder.com
 DOMAIN-SUFFIX,v0.app
+DOMAIN,api.v0.dev
 
 # ByteDance AI 海外服务（Trae、Coze、Cici）
 DOMAIN-SUFFIX,cici.com
@@ -227,6 +228,7 @@ DOMAIN-SUFFIX,genspark.ai
 DOMAIN-SUFFIX,openclaw.ai
 DOMAIN-SUFFIX,pi.ai
 DOMAIN-SUFFIX,sider.ai
+DOMAIN-SUFFIX,tabbit.ai
 DOMAIN-SUFFIX,talkai.info
 DOMAIN-SUFFIX,you.com
 
