@@ -1,0 +1,90 @@
+# 名称：non_ip/google
+# 说明：Google（AI 与 YouTube 除外）
+# 类型：RULE-SET
+# 条数：69
+# 更新：2026-12-26T22:47:48Z
+# 来源：本仓库手写 source/google.list
+# 参考：v2fly/domain-list-community google（MIT，https://github.com/v2fly/domain-list-community）
+
+# Google 搜索、账号、Gmail、云端硬盘、地图等
+DOMAIN-SUFFIX,g.cn
+DOMAIN-SUFFIX,g.co
+DOMAIN-SUFFIX,gle
+DOMAIN-SUFFIX,gmail.com
+DOMAIN-SUFFIX,goo.gl
+DOMAIN-SUFFIX,goog
+DOMAIN-SUFFIX,google
+DOMAIN-SUFFIX,google.cn
+DOMAIN-SUFFIX,google.com
+DOMAIN-SUFFIX,google.com.hk
+DOMAIN-SUFFIX,google.org
+DOMAIN-SUFFIX,googleblog.com
+DOMAIN-SUFFIX,googlemail.com
+DOMAIN-SUFFIX,withgoogle.com
+
+# 接口、静态资源与下载
+DOMAIN-SUFFIX,ggpht.cn
+DOMAIN-SUFFIX,googleapis.cn
+DOMAIN-SUFFIX,googleapis.com
+DOMAIN-SUFFIX,googleusercontent.com
+DOMAIN-SUFFIX,gstatic.cn
+DOMAIN-SUFFIX,gstatic.com
+DOMAIN-SUFFIX,gvt1-cn.com
+DOMAIN-SUFFIX,gvt1.com
+DOMAIN-SUFFIX,gvt2.com
+DOMAIN-SUFFIX,xn--ngstr-lra8j.com
+
+# reCAPTCHA 与 Chrome 服务
+DOMAIN-SUFFIX,googlezip.net
+DOMAIN-SUFFIX,recaptcha-cn.net
+DOMAIN-SUFFIX,recaptcha.net
+DOMAIN-SUFFIX,widevine.com
+DOMAIN,google-ohttp-relay-safebrowsing.fastly-edge.com
+
+# 开发者
+DOMAIN-SUFFIX,android.com
+DOMAIN-SUFFIX,chrome.com
+DOMAIN-SUFFIX,chromestatus.com
+DOMAIN-SUFFIX,chromium.org
+DOMAIN-SUFFIX,crashlytics.com
+DOMAIN-SUFFIX,dart.dev
+DOMAIN-SUFFIX,dartpad.dev
+DOMAIN-SUFFIX,flutter.dev
+DOMAIN-SUFFIX,gcr.io
+DOMAIN-SUFFIX,go.dev
+DOMAIN-SUFFIX,golang.org
+DOMAIN-SUFFIX,googlesource.com
+DOMAIN-SUFFIX,material.io
+DOMAIN-SUFFIX,pub.dev
+DOMAIN-SUFFIX,tensorflow.org
+DOMAIN-SUFFIX,v8.dev
+DOMAIN-SUFFIX,web.dev
+DOMAIN-SUFFIX,webrtc.org
+
+# 广告与统计
+DOMAIN-SUFFIX,2mdn.net
+DOMAIN-SUFFIX,admob.com
+DOMAIN-SUFFIX,adsensecustomsearchads.com
+DOMAIN-SUFFIX,app-analytics-services-att.com
+DOMAIN-SUFFIX,app-analytics-services.com
+DOMAIN-SUFFIX,app-measurement.com
+DOMAIN-SUFFIX,doubleclick.net
+DOMAIN-SUFFIX,google-analytics.com
+DOMAIN-SUFFIX,googleadservices.com
+DOMAIN-SUFFIX,googlesyndication.com
+DOMAIN-SUFFIX,googletagmanager.com
+DOMAIN-SUFFIX,googletagservices.com
+
+# Blogger 与 FeedBurner
+DOMAIN-SUFFIX,blogblog.com
+DOMAIN-SUFFIX,blogger.com
+DOMAIN-SUFFIX,blogspot.com
+DOMAIN-SUFFIX,feedburner.com
+
+# Fitbit、Kaggle、Nest、Tenor、Waze
+DOMAIN-SUFFIX,fitbit.com
+DOMAIN-SUFFIX,kaggle.com
+DOMAIN-SUFFIX,kaggleusercontent.com
+DOMAIN-SUFFIX,nest.com
+DOMAIN-SUFFIX,tenor.com
+DOMAIN-SUFFIX,waze.com
